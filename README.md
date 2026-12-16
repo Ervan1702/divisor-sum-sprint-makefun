@@ -14,9 +14,12 @@ Per number, cheapest test first:
    reveals every small prime factor at once. Primes and hard semiprimes,
    which have none, skip 167 Python-level trial divisions; when the gcd
    is nontrivial, only the primes inside it are extracted, with exponents.
-3. Deterministic Miller-Rabin for n < 2^64 (the seven known bases),
-   ordered largest-first so strong pseudoprimes to small bases fail on
-   the first modular exponentiation instead of passing several.
+3. Deterministic Miller-Rabin, size-adaptive: {2, 7, 61} below 2^32,
+   {2, 3, 5, 7, 11} below 2,152,302,898,747, and the seven known bases
+   for n < 2^64 above that, ordered largest-first so strong pseudoprimes
+   to small bases fail on the first modular exponentiation instead of
+   passing several. A remainder under 1009^2 with no small factor left
+   is prime outright and skips the test.
 4. A perfect-square check with `isqrt` runs before Pollard rho, so
    squares and even prime powers factor through their root with doubled
    exponents.
